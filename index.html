@@ -4,32 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Connect a controller to your Mac, check its inputs and set up controls for each app. Rumblo requires macOS 15 or later.">
-<title>Rumblo · Support</title>
+<meta name="description" content="Check for stick drift, map buttons to your favorite apps, and see every press on a live 3D controller.">
+<title>Rumblo for Mac — Controller testing and app controls</title>
+<script>
+  // Keep pre-launch Help links working. Product links use directory URLs.
+  if (location.protocol === "https:" && location.pathname.endsWith("/index.html")) {
+    location.replace("support.html" + location.hash);
+  }
+</script>
+<link rel="canonical" href="https://fzxen.github.io/rumblo-support/">
+<link rel="alternate" hreflang="en" href="https://fzxen.github.io/rumblo-support/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fzxen.github.io/rumblo-support/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://fzxen.github.io/rumblo-support/zh-Hant/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rumblo for Mac — Controller testing and app controls">
+<meta property="og:description" content="Check for stick drift, map buttons to your favorite apps, and see every press on a live 3D controller.">
+<meta property="og:image" content="https://fzxen.github.io/rumblo-support/assets/en/test.webp">
+<meta property="og:url" content="https://fzxen.github.io/rumblo-support/">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<noscript><style>
+  .switches,.stage .chooser,.screen span { display:none }
+  .tour article[hidden] { display:block!important;margin-top:3rem }
+  .device { pointer-events:none }
+</style></noscript>
 </head>
 <body>
-<header>
-<a class="brand" href="index.html"><img width="44" height="44" alt="" src="icon.png">Rumblo</a>
-<nav aria-label="Languages"><a hreflang="en" lang="en" href="index.html" aria-current="page">English</a><a hreflang="zh-Hans" lang="zh-Hans" href="zh-Hans/index.html">简体中文</a><a hreflang="zh-Hant" lang="zh-Hant" href="zh-Hant/index.html">繁體中文</a></nav>
-</header>
 <main>
-<h1>Support</h1>
-
-<p class="intro">Connect a controller to your Mac, check its inputs and set up controls for each app. Rumblo requires macOS 15 or later.</p>
-<details><summary>How do I connect a controller?</summary><p>Pair your DualSense or Xbox Series controller in System Settings → Bluetooth, or use a USB data cable. Open Rumblo and look for the controller on the home screen. If it only charges, try a data cable and a direct connection to the Mac.</p></details>
-<details><summary>How can I check for stick drift?</summary><p>Open Device test. Move each stick in a full circle, then let go. Watch where the dot settles over several tries. A small movement on its own does not necessarily indicate a fault. Testing pauses Mac actions on all controllers.</p></details>
-<details><summary>How do I set up a profile?</summary><p>Open Manage profiles. Edit the global profile for everyday controls, or create an app profile and choose its apps and a template. Return to the home screen and select Enable profiles. After reconnecting, enable profiles again.</p></details>
-<details><summary>Why won’t the controller move the pointer?</summary><p>Check Settings → Permissions → Keyboard and mouse control. If needed, allow the copy of Rumblo you are running in System Settings → Privacy &amp; Security → Accessibility. If Rumblo asks to restart, reopen it and enable profiles again. Device test works without this permission.</p></details>
-<details><summary>How do I stop Mac actions?</summary><p>Hold both shoulder buttons (L1 + R1 or LB + RB) for two seconds with the default settings. You can also choose Settings → Quick pause, or press Control + Option + Esc if available. To quit the app, choose Rumblo → Quit Rumblo.</p></details>
-<details><summary>How do I show the controller on my desktop?</summary><p>With a supported controller connected, turn on Desktop controller in Settings → General. To hide it, turn the same option off.</p></details>
-<aside>
-<h2>Contact support</h2>
-<p>For help, include the controller model, Bluetooth or USB, your macOS and Rumblo versions and what happened. Please leave out serial numbers, passwords and personal shortcuts.</p>
-<a href="mailto:zx_fan@outlook.com">zx_fan@outlook.com <span aria-hidden="true">↗</span></a>
-</aside>
+<div class="intro" id="overview">
+<header class="bar shell">
+  <a class="brand" href="./"><img width="44" height="44" alt="" src="icon.png">Rumblo</a>
+  <nav aria-label="Main menu"><a href="#features">Features</a><a href="#controllers">Controllers</a><a href="support.html">Support</a></nav>
+  <details class="popup language">
+    <summary aria-label="Language · English"><svg class="i i-globe" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg><span>English</span><svg class="i i-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a href="./" hreflang="en" lang="en" aria-current="page">English</a><a href="zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+  </details>
+  <details class="popup mobile"><summary aria-label="Menu"><svg class="i i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg></summary><div><a href="#features">Features</a><a href="#controllers">Controllers</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></div></details>
+</header>
+<div class="hero shell">
+  <div class="copy">
+    <h1>One controller.<br><em>Every app.</em></h1>
+    <p>Check for stick drift, map buttons to your favorite apps, and see every press on a live 3D controller.</p>
+    <div class="actions">
+      <a class="primary" href="#features">Explore <svg class="i i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      <a class="peek" href="assets/en/test.webp"><svg class="i i-images" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><path d="M3 8v10a3 3 0 0 0 3 3h10M6 14l3.5-3.5 3 3 4.5-5 4 4"/><circle cx="11" cy="7.5" r="1"/></svg> Screenshots</a>
+    </div>
+    <small><svg class="i i-mac" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13.6" rx="2.25"/><path d="M12 17.5v3m-4 0h8"/></svg> macOS 15 or later</small>
+  </div>
+  <div class="stage" role="group" aria-label="Controller preview">
+    <div class="product"><img class="hero-pad" src="assets/dualSense.webp" alt="DualSense" width="1376" height="951" fetchpriority="high"></div>
+    <div class="chooser"><button class="circle" type="button" data-step="-1" aria-label="Previous controller"><svg class="i i-left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div aria-live="polite"><strong>DualSense</strong><span class="preview-marker" hidden>Preview</span></div><button class="circle" type="button" data-step="1" aria-label="Next controller"><svg class="i i-right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+</div>
+</div>
+<section class="features shell" id="features">
+  <h2>See Rumblo in action.</h2>
+  <div class="switches" role="group" aria-label="Features">
+      <button type="button" aria-pressed="true" aria-controls="shot-test"><svg class="i i-test" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12h5L10 3l4.2 18 3.4-9h5"/></svg>Device test</button>
+      <button type="button" aria-pressed="false" aria-controls="shot-browser"><svg class="i i-browser" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg>Web browsing</button>
+      <button type="button" aria-pressed="false" aria-controls="shot-profiles"><svg class="i i-profiles" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>App profiles</button>
+      <button type="button" aria-pressed="false" aria-controls="shot-color"><svg class="i i-color" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4c-5 0-9.6 4-9.6 9.6s4 9.6 9.6 9.6c2 0 2.9-1.6 2-3.1-1.5-2.3-.2-4 1.8-4H18c2.4 0 3.6-1.5 3.6-3.7 0-4.7-4-8.4-9.6-8.4Z"/><path d="M6.4 12.8h.1m1.2-4.5h.1m4.2-1.9h.1m4 2h.1" stroke-width="3"/></svg>Colors</button>
+      <button type="button" aria-pressed="false" aria-controls="shot-light"><svg class="i i-light" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-4.2-4-4.9-4-9a7 7 0 0 1 14 0c0 4.1-4 4.8-4 9ZM9.5 20h5M11 23h2"/></svg>Light bar</button>
+      <button type="button" aria-pressed="false" aria-controls="shot-home"><svg class="i i-home" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="11" y="10" width="8" height="7" rx="1.5"/></svg>Live view</button>
+  </div>
+  <div class="tour" aria-live="polite">
+    <article id="shot-test">
+      <h3>Check for stick drift</h3><p>Move each stick in a circle and let go. See where it settles, compare trigger travel and check which buttons register.</p>
+      <a class="screen" href="assets/en/test.webp" aria-label="View full screen · Device test">
+        <img src="assets/en/test.webp" width="1920" height="1200" loading="lazy" alt="Rumblo · Device test">
+        <span><svg class="i i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </a>
+    </article>
+    <article id="shot-browser" hidden>
+      <h3>Browse from the couch</h3><p>Move the pointer with the left stick and scroll with the right. In Safari or Chrome, use the shoulder buttons to switch tabs and the triggers to go back or forward.</p>
+      <a class="screen" href="assets/en/browser.webp" aria-label="View full screen · Web browsing">
+        <img src="assets/en/browser.webp" width="1920" height="1200" loading="lazy" alt="Rumblo · Web browsing">
+        <span><svg class="i i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </a>
+    </article>
+    <article id="shot-profiles" hidden>
+      <h3>Change apps, keep your grip</h3><p>Turn a page in Preview or pause a video in QuickTime. Enable automatic switching and Rumblo follows the app in front. Other apps use your global profile.</p>
+      <a class="screen" href="assets/en/profiles.webp" aria-label="View full screen · App profiles">
+        <img src="assets/en/profiles.webp" width="1920" height="1200" loading="lazy" alt="Rumblo · App profiles">
+        <span><svg class="i i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </a>
+    </article>
+    <article id="shot-color" hidden>
+      <h3>Tell your controllers apart</h3><p>Change the color of a supported model in Rumblo to match your controller or pick a color of your own. The setting stays on this Mac.</p>
+      <a class="screen" href="assets/en/color.webp" aria-label="View full screen · Colors">
+        <img src="assets/en/color.webp" width="1920" height="1200" loading="lazy" alt="Rumblo · Colors">
+        <span><svg class="i i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </a>
+    </article>
+    <article id="shot-light" hidden>
+      <h3>Set the light on your DualSense</h3><p>Choose a color and adjust brightness on the physical controller. You can even give different app profiles their own light settings.</p>
+      <a class="screen" href="assets/en/light.webp" aria-label="View full screen · Light bar">
+        <img src="assets/en/light.webp" width="1920" height="1200" loading="lazy" alt="Rumblo · Light bar">
+        <span><svg class="i i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </a>
+    </article>
+    <article id="shot-home" hidden>
+      <h3>See each press as it happens</h3><p>Watch the 3D model respond to your inputs. Turn on Desktop controller to keep it visible while you play or record a walkthrough.</p>
+      <a class="screen" href="assets/en/home.webp" aria-label="View full screen · Live view">
+        <img src="assets/en/home.webp" width="1920" height="1200" loading="lazy" alt="Rumblo · Live view">
+        <span><svg class="i i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </a>
+    </article>
+  </div>
+  <small>Screenshots use simulated inputs.</small>
+</section>
+<section class="compat" id="controllers">
+  <div class="shell">
+  <h2>Find your controller.</h2>
+  <p>Connect via Bluetooth or a USB data cable. Select a controller to see its model.</p>
+  <div class="devices" role="group" aria-label="Controller preview">
+    <button type="button" class="device" aria-pressed="true">
+      <img alt="" loading="lazy" src="assets/dualSense.webp" width="190" height="148">
+      <strong>DualSense</strong><small>Tested on hardware</small>
+    </button>
+    <button type="button" class="device" aria-pressed="false">
+      <img alt="" loading="lazy" src="assets/xbox.webp" width="190" height="148">
+      <strong>Xbox Series</strong><small>Tested on hardware</small>
+    </button>
+    <button type="button" class="device" data-preview aria-pressed="false">
+      <img alt="" loading="lazy" src="assets/dualSenseEdge.webp" width="190" height="148">
+      <strong>DualSense Edge</strong><small>Preview</small>
+    </button>
+    <button type="button" class="device" data-preview aria-pressed="false">
+      <img alt="" loading="lazy" src="assets/dualShock4.webp" width="190" height="148">
+      <strong>DUALSHOCK 4</strong><small>Preview</small>
+    </button>
+    <button type="button" class="device" data-preview aria-pressed="false">
+      <img alt="" loading="lazy" src="assets/xboxOne.webp" width="190" height="148">
+      <strong>Xbox One</strong><small>Preview</small>
+    </button>
+    <button type="button" class="device" data-preview aria-pressed="false">
+      <img alt="" loading="lazy" src="assets/switchPro.webp" width="190" height="148">
+      <strong>Switch Pro</strong><small>Preview</small>
+    </button>
+    <button type="button" class="device" data-preview aria-pressed="false">
+      <img alt="" loading="lazy" src="assets/switch2Pro.webp" width="190" height="148">
+      <strong>Switch 2 Pro</strong><small>Preview · USB only</small>
+    </button>
+  </div>
+  <p class="note">Preview models have been tested with simulated input only. Available features depend on your controller and connection.</p>
+  </div>
+</section>
+<div class="closing shell">
+  <section>
+    <svg class="i i-mac" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13.6" rx="2.25"/><path d="M12 17.5v3m-4 0h8"/></svg><h2>Rumblo for Mac</h2>
+    <p>macOS 15 or later<br>Apple silicon and Intel<br>Mac App Store release planned</p>
+    <a href="support.html">Support <svg class="i i-right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  </section>
+  <section>
+    <svg class="i i-lock" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="11" rx="2.6"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></svg><h2>Local by design</h2><p>No account required. Profiles stay on this Mac. Device testing works without Accessibility access. Keyboard and mouse actions require permission and a profile you enable.</p>
+    <a href="privacy.html">Privacy Policy <svg class="i i-right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  </section>
+</div>
 </main>
-<footer><a href="privacy.html">Privacy Policy</a></footer>
+<footer class="foot shell">
+  <a class="brand" href="./"><img width="44" height="44" alt="" src="icon.png">Rumblo</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="mailto:zx_fan@outlook.com">zx_fan@outlook.com <svg class="i i-up" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 19 4m-12 0h12v12"/></svg></a>
+</footer>
+<details class="credits shell">
+  <summary>Model credits</summary>
+  <p>Rumblo adapted the geometry, materials and button markings of these models for its interactive views. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  <p><a href="https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6">PS5 Controller</a> · Taohid Animation</p>
+  <p><a href="https://sketchfab.com/3d-models/xbox-inalambric-controller-black-29cc9624894a4f2cae7d2a675044db45">Xbox Inalambric Controller (Black)</a> · DogexorRexUwU / Chistodrako._.</p>
+  <p>The original artists do not endorse Rumblo.</p>
+</details>
+<dialog aria-label="App screenshots">
+  <div class="lightbox">
+    <button class="circle dismiss" type="button" autofocus aria-label="Close"><svg class="i i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <img alt="" width="1920" height="1200">
+    <div class="chooser"><button class="circle" type="button" data-step="-1" aria-label="Previous screenshot"><svg class="i i-left" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><strong aria-live="polite"></strong><button class="circle" type="button" data-step="1" aria-label="Next screenshot"><svg class="i i-right" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+</dialog>
 </body>
 </html>
